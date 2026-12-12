@@ -47,6 +47,12 @@ const pages = {
     'Report a problem with the specification, resolver or test vectors privately.'],
 };
 
+// Preserve bookmarks to sections renamed in the 0.2.1 documentation.
+const previousIds = new Map([
+  ['CHANGELOG.md:## Resolver 0.2.0 (deployed 2026-12-12)', 'resolver-020'],
+  ['docs/compatibility.md:## Inline context terms in 0.2.1', 'known-limitation-in-020'],
+]);
+
 // A new, renamed or removed page needs a matching entry in both sites.
 function navFiles(item) {
   if (typeof item === 'string') return [item];
@@ -98,6 +104,8 @@ for (const [file, [slug, title, sidebarTitle, description]] of Object.entries(pa
       return inCode && line === '```' ? '```text' : line;
     }
     if (inCode) return line;
+    const previousId = previousIds.get(file + ':' + line);
+    if (previousId) return `<span id="${previousId}" />\n\n${line}`;
     return line.replace(/\]\(([^)]+)\)/g, (_, href) => '](' + link(file, href) + ')');
   }).join('\n').trim();
   if (inCode) throw new Error('Unclosed code block in ' + file);
