@@ -8,6 +8,7 @@
     "validate": "writedocs validate",
     "broken-links": "writedocs broken-links",
     "check": "writedocs validate && writedocs broken-links",
+    "import:did": "node scripts/import-did.mjs",
     "import:teranode": "node scripts/import-teranode.mjs"
   },
   "dependencies": {
