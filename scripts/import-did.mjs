@@ -92,7 +92,7 @@ for (const [file, [slug, title, sidebarTitle, description]] of Object.entries(pa
   if (slug !== slug.toLowerCase()) frontmatter.slug = 'did/' + slug;
   const fields = Object.entries(frontmatter).map(([key, value]) => key + ': ' + JSON.stringify(value));
   let inCode = false;
-  const body = lines.map(line => {
+  let body = lines.map(line => {
     if (line.startsWith('```')) {
       inCode = !inCode;
       return inCode && line === '```' ? '```text' : line;
@@ -101,6 +101,14 @@ for (const [file, [slug, title, sidebarTitle, description]] of Object.entries(pa
     return line.replace(/\]\(([^)]+)\)/g, (_, href) => '](' + link(file, href) + ')');
   }).join('\n').trim();
   if (inCode) throw new Error('Unclosed code block in ' + file);
+  if (file === 'SECURITY.md') {
+    const reportUrl = repo + '/security/advisories/new';
+    body = body.replace(
+      "**Report a vulnerability** form on this repository's Security tab",
+      `[**Report a vulnerability**](${reportUrl}) form for [bsv-blockchain/did-bsv](${repo})`,
+    );
+    if (!body.includes(reportUrl)) throw new Error('Check the private reporting link in SECURITY.md');
+  }
   const original = repo + '/blob/' + revision + '/' + file;
   // Help readers find the specification even when a shorter guide has more matches.
   const intro = slug === 'index' ? [
