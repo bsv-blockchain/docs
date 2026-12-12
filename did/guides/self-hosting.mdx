@@ -19,8 +19,8 @@ Run the commands from the repository root at the revision you intend to deploy. 
 The Dockerfile pins the base image by digest, installs locked dependencies and runs the service as an unprivileged user. Publish the port on loopback for a local trial.
 
 ```sh
-docker build -t did-bsv:0.2.0-local .
-docker run --rm -p 127.0.0.1:8080:8080 --env WOC_API_KEY did-bsv:0.2.0-local
+docker build -t did-bsv:0.2.1-local .
+docker run --rm -p 127.0.0.1:8080:8080 --env WOC_API_KEY did-bsv:0.2.1-local
 ```
 
 The `--env` flag passes the key from your shell environment if set. You can omit the flag for anonymous access. Shared rate limits can interrupt resolution.
@@ -106,4 +106,4 @@ Before switching traffic, run the [migration checks](/did/guides/compatibility/)
 
 ---
 
-[Source document](https://github.com/bsv-blockchain/did-bsv/blob/bda9d4c27044f0589c469e1c52cdca2fb521565a/docs/self-hosting.md) · [did:bsv repository](https://github.com/bsv-blockchain/did-bsv)
+[Source document](https://github.com/bsv-blockchain/did-bsv/blob/2efa942cf38f959a646206cbf59ae8ea72bdfff5/docs/self-hosting.md) · [did:bsv repository](https://github.com/bsv-blockchain/did-bsv)
