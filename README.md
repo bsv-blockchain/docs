@@ -60,6 +60,7 @@ Run `npm run check` before you open a pull request.
 | `wallets/` | The wallets for users: BSV Desktop, BSV Browser, backup and recovery |
 | `wallet-dev/` | Building a wallet |
 | `standards/` | BRC standards and Paymail |
+| `did/`, `public/did/` | The did:bsv specification, guides, test vectors and licence, imported from did-bsv |
 | `reference/` | Reference pages: errors, networks, script opcodes and the HTTP APIs |
 | `nodes/` | The Node Software tab: SV Node, and Teranode in `nodes/teranode/`. Everything in `nodes/teranode/` except `index.mdx` is imported, see "Teranode pages" |
 | `scripts/` | Maintenance scripts, such as the Teranode import |
@@ -205,6 +206,20 @@ The pages in `nodes/teranode/`, apart from the hand-written `index.mdx`, and the
 - Do not edit an imported page here. Change the source in the Teranode repository, then rerun `npm run import:teranode` and open a pull request with the result. The next run overwrites edits made here
 - The import takes the pages for node operators. The `SECTIONS` list at the top of the script says which parts of the Teranode nav it takes and which it leaves on the Teranode site. Links to pages it leaves out point to the Teranode site
 - Review an import for conversion problems, such as broken links, formatting and missing images, not for the writing rules above
+
+### did:bsv pages
+
+The pages under Reference → Standards → did:bsv method come from [did-bsv](https://github.com/bsv-blockchain/did-bsv). Edit the originals there. The import reads committed files, records the source revision on each page and overwrites the local copies. The specification stays at `/docs/did/`.
+
+To refresh the pages after a source change, run these commands with a clone of did-bsv alongside this repository.
+
+```sh
+git -C ../did-bsv fetch origin main
+npm run import:did -- --ref origin/main
+npm run check
+```
+
+Use `--src PATH` for a different clone or `--ref SHA` for a specific commit. Add `--check` to the import command to compare the files without writing them. If the source navigation changes, update the page map in `scripts/import-did.mjs` and the matching group in `writedocs.json`. Check the links, heading anchors and vector downloads in the preview before publishing the update.
 
 ## Where facts come from
 

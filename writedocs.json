@@ -372,6 +372,28 @@
               "standards/brc-index",
               "standards/brc-100",
               {
+                "group": "did:bsv method",
+                "page": "did/index",
+                "pages": [
+                  "did/overview",
+                  {
+                    "group": "Guides",
+                    "pages": [
+                      "did/guides/hosted-resolver",
+                      "did/guides/verify-by-hand",
+                      "did/guides/producing",
+                      "did/guides/self-hosting",
+                      "did/guides/compatibility",
+                      "did/guides/dif"
+                    ]
+                  },
+                  "did/vectors/index",
+                  "did/changelog",
+                  "did/contributing",
+                  "did/security"
+                ]
+              },
+              {
                 "group": "Paymail specification",
                 "page": "standards/paymail/index",
                 "pages": [
