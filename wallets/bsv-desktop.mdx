@@ -5,6 +5,8 @@ description: "BSV Desktop is the BRC-100 wallet for macOS, Windows and Linux tha
 
 BSV Desktop is BSV Association's desktop wallet for macOS, Windows and Linux. It keeps your keys and your coins on your device, and apps on the same computer ask it to sign through the <Hint tip="BSV Request for Comments 100, the standard interface between apps and wallets">BRC-100</Hint> interface, so no private key goes in your code. You approve each payment in the wallet. These docs use it on testnet for every example, as in [Send a payment from a web app](/get-started/quick-start-browser/).
 
+BSV Desktop was named Metanet Desktop until September 2025. Tutorials, posts and the archived `metanet-desktop` repository that use the old name describe earlier versions of this wallet.
+
 ## Versions
 
 Download BSV Desktop from [desktop.bsvb.tech](https://desktop.bsvb.tech/), which links to the [release files on GitHub](https://github.com/bsv-blockchain/bsv-desktop/releases/latest) for each system. This page was written against BSV Desktop 3.3.1. The bottom of **Settings** shows the installed version next to **Check for updates**, and BSV Desktop also offers a new version on its own, with **Download Update**.
@@ -46,6 +48,17 @@ On first launch, BSV Desktop asks you to trust its certificate. The local connec
 Each payment opens a **Spending Request** with the app name, the description and the total with the fee, and the payment goes out only after **Authorize**. An app that stores data in a basket or uses a protocol asks for that permission first, and granting it costs a small fee in satoshis. A satoshi is the smallest unit of BSV, and 100,000,000 satoshis make 1 BSV.
 
 **Apps** lists the apps that connected and what each one can do. The switches that decide what needs your approval are in **Settings**, **Advanced settings**, where **Require permission for spending wallet funds** is on by default.
+
+## Trust network
+
+Apps and people show a name in BSV Desktop only when a <Hint tip="A server that checks a claim about a person, a business or a website and signs a certificate for their identity key">certifier</Hint> you trust has endorsed them. Without an endorsement, the wallet shows **Unknown Identity**.
+
+To choose your certifiers, open **Settings**, then **Trust network**. The **Trust** page has two parts:
+
+- **Certifier Network** lists the certifiers the wallet trusts. You give each one points to show how much you trust it, and more points mean a higher priority. **Filter providers...** searches the list, and the add button lets you add a certifier with its domain name.
+- **Trust Threshold** is the minimum number of points a person, business or website must have across your certifiers to show in your apps. The page shows the total points you have given.
+
+Choose **Save** to keep your changes. The page warns you if you leave with unsaved changes.
 
 ## Transaction fees
 
