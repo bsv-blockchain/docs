@@ -41,7 +41,7 @@ The tool shows the BEEF version and size, the transaction ID, each input as the 
 To run the check yourself, open a blank tab (`about:blank`), open the developer console of your browser and paste this code. A blank tab has no content security policy that could block the import. The first time you paste in the Chrome console, Chrome shows a warning and asks you to type `allow pasting` and press Enter before it accepts the code.
 
 ```javascript
-const sdk = await import('https://esm.sh/@bsv/sdk@3.2.1')
+const sdk = await import('https://esm.sh/@bsv/sdk@4.0.1')
 const WOC = 'https://api.whatsonchain.com/v1/bsv/test'
 const txid = 'ec987d5123479405a00ff0e0c0583d2ae8339c62871dc6ca5a467cd234ae7716'
 const pause = () => new Promise((resolve) => setTimeout(resolve, 400))
