@@ -1,9 +1,9 @@
 // Try the BSV blockchain in your browser: look up a testnet transaction and inspect its BEEF, with nothing installed and no wallet.
 // @bsv/sdk loads from a CDN on the first click (a runtime import, never at build time). Data comes from the WhatsOnChain testnet API.
-// Tested with @bsv/sdk 3.2.1 and Chrome 155, 2026-10-22; request spacing tested 2026-10-27.
+// Tested with @bsv/sdk 4.0.1 and Chrome 158, 2026-12-16 (Look up, Inspect BEEF and the console example, on testnet). Before: 3.2.1 and Chrome 155, 2026-10-22. Request spacing tested 2026-10-27.
 import { useState } from 'react';
 
-const SDK_URL = 'https://esm.sh/@bsv/sdk@3.2.1';
+const SDK_URL = 'https://esm.sh/@bsv/sdk@4.0.1';
 const WOC = 'https://api.whatsonchain.com/v1/bsv/test';
 const EXAMPLE = 'ec987d5123479405a00ff0e0c0583d2ae8339c62871dc6ca5a467cd234ae7716';
 
